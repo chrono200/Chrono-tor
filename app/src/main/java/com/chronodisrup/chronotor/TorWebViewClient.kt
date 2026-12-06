@@ -1,6 +1,7 @@
 package com.chronodisrup.chronotor
 
 import android.graphics.Bitmap
+import android.util.Log
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -58,11 +59,15 @@ class TorWebViewClient(
             }
             WebResourceResponse(mime, encoding, code, connection.responseMessage ?: "OK", headers, BufferedInputStream(stream ?: ByteArrayInputStream(ByteArray(0))))
         } catch (error: IOException) {
+            Log.e("ChronoTor", "Tor-routed request failed for $uri", error)
+            val reason = error.message?.takeIf { it.isNotBlank() } ?: "No additional error details"
             onStatus("TOR REQUEST FAILED · REQUEST BLOCKED")
-            blocked("Tor-routed request failed: ${error.javaClass.simpleName}")
+            blocked("Tor route failed: ${error.javaClass.simpleName}: $reason")
         } catch (error: Exception) {
+            Log.e("ChronoTor", "Unexpected proxy error for $uri", error)
+            val reason = error.message?.takeIf { it.isNotBlank() } ?: "No additional error details"
             onStatus("PROXY ERROR · REQUEST BLOCKED")
-            blocked("Request blocked: ${error.javaClass.simpleName}")
+            blocked("Request blocked: ${error.javaClass.simpleName}: $reason")
         }
     }
 
