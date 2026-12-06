@@ -386,22 +386,21 @@ class MainActivity : Activity() {
     }
 
     private fun showMenu(anchor: View) {
-        PopupMenu(this, anchor).apply {
-            menu.add("New tab").setOnMenuItemClickListener { addTab(true); true }
-            menu.add("Bookmarks").setOnMenuItemClickListener { showSavedList("Bookmarks", bookmarks.toList()); true }
-            menu.add("Add bookmark").setOnMenuItemClickListener {
-                activeTab?.url?.takeIf { it.startsWith("http") }?.let { bookmarks.add(it); toast("Bookmark saved") }
-                true
-            }
-            menu.add("History").setOnMenuItemClickListener { showSavedList("History", history.asReversed()); true }
-            menu.add("Find in page").setOnMenuItemClickListener { findInPage(); true }
-            menu.add(if (desktopMode) "Mobile site" else "Desktop site").setOnMenuItemClickListener { toggleDesktop(); true }
-            menu.add("Page source").setOnMenuItemClickListener { inspectSource(); true }
-            menu.add("Developer tools").setOnMenuItemClickListener { showDeveloperTools(); true }
-            menu.add("Settings").setOnMenuItemClickListener { showSettings(); true }
-            menu.add("Reload").setOnMenuItemClickListener { activeTab?.view?.reload(); true }
-            menu.show()
+        val popup = PopupMenu(this, anchor)
+        popup.menu.add("New tab").setOnMenuItemClickListener { addTab(true); true }
+        popup.menu.add("Bookmarks").setOnMenuItemClickListener { showSavedList("Bookmarks", bookmarks.toList()); true }
+        popup.menu.add("Add bookmark").setOnMenuItemClickListener {
+            activeTab?.url?.takeIf { it.startsWith("http") }?.let { bookmarks.add(it); toast("Bookmark saved") }
+            true
         }
+        popup.menu.add("History").setOnMenuItemClickListener { showSavedList("History", history.asReversed()); true }
+        popup.menu.add("Find in page").setOnMenuItemClickListener { findInPage(); true }
+        popup.menu.add(if (desktopMode) "Mobile site" else "Desktop site").setOnMenuItemClickListener { toggleDesktop(); true }
+        popup.menu.add("Page source").setOnMenuItemClickListener { inspectSource(); true }
+        popup.menu.add("Developer tools").setOnMenuItemClickListener { showDeveloperTools(); true }
+        popup.menu.add("Settings").setOnMenuItemClickListener { showSettings(); true }
+        popup.menu.add("Reload").setOnMenuItemClickListener { activeTab?.view?.reload(); true }
+        popup.show()
     }
 
     private fun showTabs() {
