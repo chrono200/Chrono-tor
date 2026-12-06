@@ -1,53 +1,38 @@
 # CHRONO TOR
 
-A native Android browser project designed to route supported browsing through an embedded Tor client.
+Native Android Tor browser project by Chronodisrup.
 
-## Status
+## First implementation milestone
 
-**Early development — not ready for browsing or distribution.** The current repository contains the Android application scaffold and the Guardian Project Tor Android dependency. It does not yet start Tor, route browser traffic, or provide a functional browser. The app deliberately makes no simulated connection claim.
+- Embeds Guardian Project's native Tor Android service.
+- Waits for the service's real `ON` status before unlocking navigation.
+- Reads the SOCKS port exposed by the embedded service.
+- Intercepts WebView HTTP(S) GET requests and opens them through a loopback SOCKS proxy using unresolved hostnames (Tor-side DNS).
+- Locks requests until Tor is ready and blocks failed proxy requests.
+- Disables JavaScript, DOM storage, file access, and content access by default.
 
-## Architecture direction
+## Known limitations — test build, not a hardened anonymity browser
 
-- Kotlin + Jetpack Compose for native Android UI.
-- Guardian Project `tor-android` for the locally managed Tor daemon.
-- A dedicated browser networking adapter with strict fail-closed routing.
-- Onion destinations must never fall back to clearnet.
-- No remote browsing gateway and no analytics by default.
+Android WebView's interception API does not expose request bodies, so this version blocks non-GET requests (including form submissions). Complex sites may not work. This version has not yet passed physical-device leak testing and does not provide comprehensive browser isolation, per-tab circuits, anti-fingerprinting defenses, downloads, bookmarks, or a full proxy-bypass test suite. A page rendering is not proof that every WebView network path is covered. Do not use this build for high-risk activity.
 
-The browser engine/proxy integration is an explicit engineering gate. Android WebView does not natively provide a SOCKS5 browser setting; a tested local HTTP CONNECT-to-SOCKS bridge or an engine with a verified proxy configuration is required before enabling navigation.
+The next engineering milestone should replace the limited WebView interception design with a browser engine that supports an enforceable SOCKS proxy configuration, then test proxy bypasses and Tor disconnect behavior on physical devices.
 
 ## Build
 
-1. Install Android Studio with JDK 17 and Android SDK 35.
-2. Open this repository in Android Studio.
-3. Allow Gradle to sync.
-4. Build with **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
-
-Or run:
+Requires JDK 17, Android SDK 35, and Gradle 8.11:
 
 ```bash
 gradle assembleDebug
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+APK output: `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Tor dependency
+## Device test
 
-The project uses Guardian Project's maintained `info.guardianproject:tor-android:0.4.9.18` artifact from its Maven repository. Check upstream release notes before updating it.
+1. Install the debug APK on Android.
+2. Open CHRONO TOR and wait for the embedded Tor service to report connected.
+3. Confirm the app loads the Tor Project connection-check page.
+4. Try a legitimate onion address published by that service on its official website.
+5. If Tor disconnects or a proxy request fails, requests should be blocked.
 
-## Security
-
-No anonymity guarantee is made. Security claims will only be added after implementation and reproducible testing. Do not use this development build for sensitive browsing.
-
-## Planned milestones
-
-1. Tor lifecycle and bootstrap state reporting.
-2. Local SOCKS endpoint and authenticated control channel.
-3. Browser engine integration and fail-closed proxy enforcement.
-4. Onion/HTTPS navigation, tabs, bookmarks and downloads.
-5. Privacy controls, bridge configuration and data clearing.
-6. Automated networking/security tests and signed release pipeline.
-
-## License
-
-To be selected after dependency/license review. Third-party components retain their own licenses.
+No onion address is bundled or guessed.
