@@ -278,7 +278,7 @@ class MainActivity : Activity() {
             typeface = Typeface.create("sans-serif" + if (medium) "-medium" else "", Typeface.NORMAL)
         }
 
-    private fun space(height: Int) = TextView(this).apply { height = dp(height) }
+    private fun space(height: Int) = TextView(this).apply { this.height = dp(height) }
 
     private fun rounded(color: Int, radius: Int, strokeColor: Int? = null, strokeWidth: Int = 0) =
         GradientDrawable().apply {
