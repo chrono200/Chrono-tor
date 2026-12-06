@@ -260,7 +260,7 @@ class MainActivity : Activity() {
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             javaScriptCanOpenWindowsAutomatically = false
             setSupportMultipleWindows(false)
-            safeBrowsingEnabled = true
+            if (android.os.Build.VERSION.SDK_INT >= 26) safeBrowsingEnabled = true
             loadsImagesAutomatically = true
             builtInZoomControls = true
             displayZoomControls = false
