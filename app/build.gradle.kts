@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.chronodisrup.chronotor"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.chronodisrup.chronotor"
@@ -33,7 +33,7 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
 
-    // Published on Maven Central; 0.4.9.18 was not available in configured repositories.
+    // Guardian Tor Android 0.4.9.17 declares a minimum compile SDK of 37.
     implementation("info.guardianproject:tor-android:0.4.9.17")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
