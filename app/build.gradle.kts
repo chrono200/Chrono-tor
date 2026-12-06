@@ -33,9 +33,8 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
 
-    // Embedded Tor daemon from Guardian Project. Browser traffic is not enabled
-    // until the local proxy and fail-closed routing layer is implemented.
-    implementation("info.guardianproject:tor-android:0.4.9.18")
+    // Published on Maven Central; 0.4.9.18 was not available in configured repositories.
+    implementation("info.guardianproject:tor-android:0.4.9.17")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
